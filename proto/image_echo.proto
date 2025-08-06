@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package imageecho;
+
+service ImageEcho {
+  rpc EchoImage (ImageRequest) returns (ImageResponse);
+}
+
+message ImageRequest {
+  bytes image_data = 1;
+  float alpha = 2; // коэффициент контраста
+  float beta = 3;  // смещение яркости
+}
+
+message ImageResponse {
+  bytes image_data = 1;
+}

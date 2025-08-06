@@ -1,0 +1,13 @@
+find_package(OpenCV REQUIRED)
+if(${OpenCV_FOUND})
+    message(STATUS "OpenCV library status:")
+    message(STATUS "    config: ${OpenCV_DIR}")
+    message(STATUS "    version: ${OpenCV_VERSION}")
+    message(STATUS "    libraries: ${OpenCV_LIBS}")
+    message(STATUS "    include path: ${OpenCV_INCLUDE_DIRS}")
+else()
+    message(FATAL_ERROR "OpenCV не найден! Установите OpenCV 4.x.")
+endif()
+
+add_executable(image_server image_server.cpp)
+target_link_libraries(image_server PRIVATE proto gRPC::grpc++ protobuf::libprotobuf ${OpenCV_LIBS})
